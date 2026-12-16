@@ -3,13 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Volia-bin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
-    <nav>
-        <span>Volia-ban</span>
-    </nav>
-    <hr>
-     
+
+    <header>
+        <h1>Volia-bin</h1>
+        <p>Your simple task management space</p>
+    </header>
+
+    <main class="container">
+
+        <section class="add-section">
+            <h2>Add a Task</h2>
+
+            <form action="/add" method="POST">
+                <input type="text" name="title"
+                       placeholder="Enter your task..."
+                       required>
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <div class="dashboard">
+
+            <section class="task-section">
+                <h2>My Tasks</h2>
+
+                {% if tasks %}
+                    {% for task in tasks %}
+                        <div class="task">
+                            <span>{{ task.title }}</span>
+
+                            <form action="/delete/{{ task.id }}" method="POST">
+                                <button class="delete-btn" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty">No tasks available.</p>
+                {% endif %}
+            </section>
+
+
+            <section class="trash-section">
+                <h2>Trash Stack</h2>
+
+                {% if trash %}
+                    {% for task in trash %}
+                        <div class="task trash-task">
+                            <span>{{ task.title }}</span>
+
+                            <div class="actions">
+                                <form action="/restore/{{ task.id }}" method="POST">
+                                    <button class="restore-btn" type="submit">
+                                        Restore
+                                    </button>
+                                </form>
+
+                                <form action="/permanent-delete/{{ task.id }}" method="POST">
+                                    <button class="delete-btn" type="submit">
+                                        Remove
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty">Trash is empty.</p>
+                {% endif %}
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Volia-bin | Manage tasks, keep things organized.</p>
+    </footer>
+
 </body>
 </html>
